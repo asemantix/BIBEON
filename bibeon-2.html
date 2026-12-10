@@ -55,7 +55,7 @@
   "price": "62.00",
   "availability": "https://schema.org/PreOrder",
   "itemCondition": "https://schema.org/NewCondition",
-  "availabilityStarts": "2026-11-10",
+  "availabilityStarts": "2027-01-10",
   "shippingDetails": [
    {
     "@type": "OfferShippingDetails",
@@ -675,7 +675,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 </style>
 </head>
 <body>
-<div class="bb-bandeau">Pré-commande ouverte · Expédition à partir du 10 novembre · Point relais offert</div>
+<div class="bb-bandeau">Pré-commande ouverte · Expédition à partir du 10 janvier · Point relais offert</div>
 <header class="bb-entete bb-opaque" id="bb-entete" data-hero="non">
   <button class="bb-btn" id="bb-ouvrir" type="button" aria-controls="bb-menu" aria-expanded="false" aria-label="Ouvrir le menu">
     <span class="bb-trait" aria-hidden="true"></span><span>Menu</span></button>
@@ -717,7 +717,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
             </div>
             <button type="button" class="relais-lien" id="relais-ouvrir">Choisir mon point relais <span aria-hidden="true">↗</span></button>
           </div>
-          <p class="livraison-date" id="livraison-date"><b>Pré-commande · expédition à partir du 10 novembre</b> <span>· livraison au plus tard le 20 novembre</span></p>
+          <p class="livraison-date" id="livraison-date"><b>Pré-commande · expédition à partir du 10 janvier</b> <span>· livraison au plus tard le 20 janvier</span></p>
           <paypal-add-to-cart-button data-id="46GHRE89RLJQ8"></paypal-add-to-cart-button>
           <script>cartPaypal.AddToCart({ id: "46GHRE89RLJQ8" })</script>
           <p class="achat-note">Trois BIBEON — 29 € l’unité. <a href="bibeon-3.html">Découvrir le lot de trois →</a></p>
@@ -737,9 +737,9 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
     </section>
     <section class="shipping" aria-labelledby="ship-titre">
       <p class="eyebrow">La livraison</p>
-      <h2 id="ship-titre">Pré-commandé aujourd’hui.<br><em>Expédié dès le 10 novembre.</em></h2>
+      <h2 id="ship-titre">Pré-commandé aujourd’hui.<br><em>Expédié dès le 10 janvier.</em></h2>
       <ul class="ship-points">
-        <li><b>Point relais</b><span>Mondial Relay offert · livré avant le 20 novembre</span></li>
+        <li><b>Point relais</b><span>Mondial Relay offert · livré avant le 20 janvier</span></li>
         <li><b>À domicile</b><span>3,50 € · France métropolitaine</span></li>
         <li><b>Retour</b><span>Offert sous 30 jours</span></li>
       </ul>
@@ -815,9 +815,9 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
  var arrivee=new Date(depart), ouvres=0;
  while(ouvres<3){ arrivee.setDate(arrivee.getDate()+1);
   if(arrivee.getDay()!==0&&arrivee.getDay()!==6) ouvres++; }
- // pré-commande : expédition à partir du 10 novembre, livraison au plus tard le 20 novembre
- e.innerHTML='<b>Pré-commande · expédition à partir du 10 novembre</b>'
-  +' <span>· livraison au plus tard le 20 novembre</span>';
+ // pré-commande : expédition à partir du 10 janvier, livraison au plus tard le 20 janvier
+ e.innerHTML='<b>Pré-commande · expédition à partir du 10 janvier</b>'
+  +' <span>· livraison au plus tard le 20 janvier</span>';
 })();
 </script>
 <script>
