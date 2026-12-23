@@ -208,3 +208,11 @@
    (et son ancien nom --sage-soft). C'est lui, et lui seul, qui sert
    au point fonctionnel des cartes.
    ────────────────────────────────────────────────────────────────────────── */
+
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Pied de page : une cinquième colonne, « Nous suivre »
+   ────────────────────────────────────────────────────────────────────────── */
+footer.bb-pied .bb-pied-grille{grid-template-columns:1fr 1.1fr 1.35fr 1.2fr .68fr}
+@media(max-width:900px){footer.bb-pied .bb-pied-grille{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){footer.bb-pied .bb-pied-grille{grid-template-columns:1fr}}
