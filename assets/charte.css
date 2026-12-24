@@ -216,3 +216,11 @@
 footer.bb-pied .bb-pied-grille{grid-template-columns:1fr 1.1fr 1.35fr 1.2fr .68fr}
 @media(max-width:900px){footer.bb-pied .bb-pied-grille{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){footer.bb-pied .bb-pied-grille{grid-template-columns:1fr}}
+/* ─────────────────────────────────────────
+   Entête : lien « Parrainage 10 € »
+   ───────────────────────────────────────── */
+header .bb-actions .bb-parrainage{display:inline-flex;align-items:center;text-decoration:none;
+ color:var(--terracotta-dark);font:600 .62rem/1 "DM Sans",sans-serif;letter-spacing:.18em;
+ text-transform:uppercase;white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:4px}
+header .bb-actions .bb-parrainage:hover{opacity:.72}
+@media(max-width:700px){header .bb-actions .bb-parrainage{font-size:.54rem;letter-spacing:.1em}}
