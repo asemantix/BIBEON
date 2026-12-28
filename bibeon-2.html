@@ -518,8 +518,7 @@ h1 em,.rmoins-intro h2 em,.rmoins--inside h2 em,.rmoins--around h2 em,
 .bibeo-achat em{display:block;margin-top:10px;font:italic .76rem/1.4 "Playfair Display",Georgia,serif;color:var(--terracotta-dark)}
 @media(max-width:900px){.bibeo-achat{grid-template-columns:1fr}}</style>
 
-<!-- PayPal · partie 1 : le panier, une seule fois par page -->
-<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="FSYQHD6LCGE42"></script>
+
 
 <style>
 /* --- Page produit --- */
@@ -674,6 +673,10 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 .bb-pied .bb-reseaux a:hover{border-color:#fff}
 @media(max-width:850px){.bb-pied .bb-reseaux{justify-content:center}}
 </style>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="panier-recette.css">
+<script src="cart-core.js" defer></script>
+<script src="site-bridge.js" defer></script>
 </head>
 <body>
 <div class="bb-bandeau">Prix de lancement –20 % jusqu’au 31 janvier · Expédition dès le 10 janvier · Point relais offert</div>
@@ -684,9 +687,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
   <div class="bb-actions">
 <a class="bb-parrainage" href="boutique.html#parrainage">Parrainage 5 €</a>
 <a class="bb-boutique" href="boutique.html">Boutique</a>
-<!-- PayPal · partie 2 : afficher le panier -->
-<paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
-<script>cartPaypal.Cart({ id: "pp-view-cart" })</script>
+<a class="bb-panier-txt" href="panier-recette.html" data-bibeon-cart-link>Panier <span class="cart-count" data-bibeon-cart-count>0</span></a>
 </div>
 </header>
 <div class="bb-voile" id="bb-voile" hidden></div>
@@ -694,7 +695,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 <div class="bb-cale"></div>
 
   
-  <main>
+  <main><div class="bb-test-notice" role="note">VERSION DE TEST — Aucun paiement réel. Ne renseignez pas de données personnelles.</div>
     <section class="product" id="bibeon">
       <div class="product-media"><img src="assets/bibeon-biberon-pliable-duo-menthe-abricot.webp" alt="Deux biberons nomades BIBEON repliés, Lierre et Ambre" width="1200" height="1600"></div>
       <div class="product-panel">
@@ -712,16 +713,16 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
           <details><summary>La fin de vie <span>+</span></summary><p>Séparez les quatre pièces. Le flacon, la bague et le capuchon rejoignent le tri des emballages.</p><p><strong>La tétine en silicone va aux ordures ménagères : le silicone ne se recycle pas.</strong> Aucune filière de tri ne le reprend aujourd’hui. Une raison de plus pour qu’elle dure.</p><p>Les consignes pouvant varier selon la commune, vérifiez le guide de tri de votre collectivité.</p></details></div>
         <div class="achat">
           <p class="step-label">Votre commande</p>
-          <div class="relais" id="relais">
-            <div class="relais-mot">
-              <p class="relais-titre">Livraison en point relais</p>
-              <p class="relais-texte">Choisissez le vôtre sur la carte, puis <strong>recopiez son nom et sa ville dans la case « Point relais » ci-dessous</strong> — elle est obligatoire. Pour être livré chez vous, écrivez simplement DOMICILE.</p>
-            </div>
-            <button type="button" class="relais-lien" id="relais-ouvrir">Choisir mon point relais <span aria-hidden="true">↗</span></button>
-          </div>
           <p class="livraison-date" id="livraison-date"><b>Pré-commande · expédition à partir du 10 janvier</b> <span>· livraison au plus tard le 20 janvier</span></p>
-          <paypal-add-to-cart-button data-id="46GHRE89RLJQ8"></paypal-add-to-cart-button>
-          <script>cartPaypal.AddToCart({ id: "46GHRE89RLJQ8" })</script>
+          <form class="bb-order-form" data-bibeon-add="bibeon-2" action="panier-recette.html" method="get">
+          <label>Coloris 1<select name="color" required><option value="Lierre">Lierre</option><option value="Ambre">Ambre</option><option value="Glycine">Glycine</option></select></label><label>Coloris 2<select name="color" required><option value="Lierre">Lierre</option><option value="Ambre">Ambre</option><option value="Glycine">Glycine</option></select></label>
+          <label>Nombre de lots<select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+          <p class="bb-order-total" data-bibeon-product-total aria-live="polite"></p>
+          <button type="submit" disabled>Ajouter au panier <span aria-hidden="true">→</span></button>
+          <p role="status" aria-live="polite"></p>
+          <noscript>Activez JavaScript pour utiliser le panier.</noscript>
+          <p class="bb-order-delivery">Choisissez votre Point Relais® ou Locker au moment de finaliser votre commande. Livraison en point relais offerte ; domicile 3,50 €.</p>
+          </form>
           <p class="achat-note">Trois BIBEON — 23 € l’unité. <a href="bibeon-3.html">Découvrir le lot de trois →</a></p>
           <p class="achat-note">BIBEO — le même principe, dans deux accords colorés. 36 €. <a href="bibeo-1.html">Découvrir BIBEO →</a></p>
         </div>
@@ -849,29 +850,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ouvert) fermer(); });
 })();
 </script>
-<script>
-(function(){
-  var ouvrir=document.getElementById('relais-ouvrir');
-  if(!ouvrir) return;
-  ouvrir.addEventListener('click',function(){
-    window.open('https://www.mondialrelay.fr/trouver-le-point-relais-le-plus-proche-de-chez-moi/','_blank','noopener');
-  });
-})();
-</script>
-<script>
-/* « Quantité » devient « Nombre de lots » : le libellé vit dans la page */
-(function(){
-  var n=0, t=setInterval(function(){
-    n++;
-    var ls=document.querySelectorAll('paypal-add-to-cart-button label.input-label');
-    for (var i=0;i<ls.length;i++){
-      if ((ls[i].textContent||'').trim()==='Quantité'){
-        ls[i].textContent='Nombre de lots'; clearInterval(t); return;
-      }
-    }
-    if (n>=24) clearInterval(t);
-  },500);
-})();
-</script>
+
+
 </body>
 </html>

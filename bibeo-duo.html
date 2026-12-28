@@ -495,8 +495,7 @@ h1 em,.rmoins-intro h2 em,.rmoins--inside h2 em,.rmoins--around h2 em,
 .bibeo-achat em{display:block;margin-top:10px;font:italic .76rem/1.4 "Playfair Display",Georgia,serif;color:var(--terracotta-dark)}
 @media(max-width:900px){.bibeo-achat{grid-template-columns:1fr}}</style>
 
-<!-- PayPal · partie 1 : le panier, une seule fois par page -->
-<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="FSYQHD6LCGE42"></script>
+
 
 <style>
 /* --- Page produit --- */
@@ -653,6 +652,10 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 @media(max-width:850px){.bb-pied .bb-reseaux{justify-content:center}}
 </style>
 <style>.palette__visual .linen:before,.swatches .swatch.linen{background:#243D83}.palette__visual .mint:before,.swatches .swatch.mint{background:#12866F}</style>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="panier-recette.css">
+<script src="cart-core.js" defer></script>
+<script src="site-bridge.js" defer></script>
 </head>
 <body>
 <div class="bb-bandeau">Prix de lancement –20 % jusqu’au 31 janvier · Livraison offerte · Retour offert sous 30 jours</div>
@@ -663,10 +666,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
   <div class="bb-actions">
 <a class="bb-parrainage" href="boutique.html#parrainage">Parrainage 5 €</a>
 <a class="bb-boutique" href="boutique.html">Boutique</a>
-<button class="cart-button bb-panier-txt" type="button" aria-controls="cart" aria-expanded="false">Panier <span class="cart-count" aria-label="0 article">0</span></button>
-<!-- PayPal · partie 2 : afficher le panier -->
-<paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
-<script>cartPaypal.Cart({ id: "pp-view-cart" })</script>
+<a class="bb-panier-txt" href="panier-recette.html" data-bibeon-cart-link>Panier <span class="cart-count" data-bibeon-cart-count>0</span></a>
 </div>
 </header>
 <div class="bb-voile" id="bb-voile" hidden></div>
@@ -674,7 +674,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 <div class="bb-cale"></div>
 
   
-  <main>
+  <main><div class="bb-test-notice" role="note">VERSION DE TEST — Aucun paiement réel. Ne renseignez pas de données personnelles.</div>
     <section class="product" id="bibeon">
       <div class="product-media"><img src="assets/bibeo-biberon-pliable-duo.webp" alt="Deux biberons nomades BIBEO repliés, Pivoine et Lierre" width="1200" height="1600"></div>
       <div class="product-panel">
@@ -692,20 +692,15 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
           <details><summary>La fin de vie <span>+</span></summary><p>Séparez les quatre pièces. Le flacon, la bague et le capuchon rejoignent le tri des emballages.</p><p><strong>La tétine va aux ordures ménagères : le silicone ne se recycle pas.</strong> Aucune filière ne le reprend — c’est vrai de toutes les tétines, quelle qu’en soit la marque. Une raison de plus pour qu’elle dure.</p><p>Les consignes pouvant varier selon la commune, vérifiez le guide de tri de votre collectivité.</p></details></div>
         <div class="achat">
           <p class="step-label">Votre commande</p>
-          <div class="relais" id="relais">
-            <div class="relais-mot">
-              <p class="relais-titre">Livraison en point relais</p>
-              <p class="relais-texte">Choisissez le vôtre sur la carte, puis <strong>recopiez son nom et sa ville dans la case « Point relais » ci-dessous</strong> — elle est obligatoire. Pour être livré chez vous, écrivez simplement DOMICILE.</p>
-            </div>
-            <button type="button" class="relais-lien" id="relais-ouvrir">Choisir mon point relais <span aria-hidden="true">↗</span></button>
-            <div class="relais-choix" id="relais-choix" hidden>
-              <p class="relais-choix-titre">Votre point relais</p>
-              <p class="relais-choix-adresse" id="relais-adresse"></p>
-              <button type="button" class="relais-copier" id="relais-copier">Copier</button>
-            </div>
-          </div>
-          <paypal-add-to-cart-button data-id="WFHQVKK5NKWS6"></paypal-add-to-cart-button>
-          <script>cartPaypal.AddToCart({ id: "WFHQVKK5NKWS6" })</script>
+          <form class="bb-order-form" data-bibeon-add="bibeo-duo" action="panier-recette.html" method="get">
+          <p>Coloris du lot : Pivoine, Lierre.</p>
+          <label>Nombre de lots<select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+          <p class="bb-order-total" data-bibeon-product-total aria-live="polite"></p>
+          <button type="submit" disabled>Ajouter au panier <span aria-hidden="true">→</span></button>
+          <p role="status" aria-live="polite"></p>
+          <noscript>Activez JavaScript pour utiliser le panier.</noscript>
+          <p class="bb-order-delivery">Choisissez votre Point Relais® ou Locker au moment de finaliser votre commande. Livraison en point relais offerte ; domicile 3,50 €.</p>
+          </form>
           <p class="achat-note">31,50 € l’unité. Le second revient moins cher que le premier.</p>
         </div>
       </div>
@@ -733,13 +728,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
     </section>
     <section class="closing"><p class="eyebrow">BIBEON</p><h2>Un flacon.<br><em>Rien de plus</em><br>à porter.</h2><a href="boutique.html">Revenir à la boutique <span>→</span></a></section>
   </main>
-  <div class="cart-backdrop" hidden></div>
-  <aside class="cart" id="cart" aria-labelledby="cart-title" aria-hidden="true">
-    <header><div><p class="eyebrow">Votre sélection</p><h2 id="cart-title">Le panier</h2></div><button class="cart-close" type="button" aria-label="Fermer le panier">×</button></header>
-    <div class="cart-items"></div><div class="cart-empty"><p>Votre panier est encore vide.</p><a href="#composer">Choisir mon BIBEON</a></div>
-    <div class="cart-footer" hidden><div><span>Total</span><strong class="cart-total">0 €</strong></div><p>Point relais offert en France métropolitaine.</p><button class="checkout" type="button">Finaliser ma commande <span>→</span></button><small>Le paiement sera activé lors de la connexion de la boutique à PayPal.</small></div>
-  </aside>
-  <div class="toast" role="status" aria-live="polite"></div>
+  
 <footer class="bb-pied">
 <div class="bb-pied-grille">
  <div>
@@ -778,61 +767,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
  <span>© <span id="bb-annee"></span> BIBEON — Tous droits réservés. Modèles déposés.</span>
 </div>
 </footer>
-<script>
-const COLORS=[{name:'Lierre',className:'mint'},{name:'Ambre',className:'apricot'},{name:'Glycine',className:'lilac'},{name:'Pivoine',className:'rose'},{name:'Indigo',className:'linen'}];
-// Pivoine et Glycine : stock presque épuisé, réservés au lot de cinq
-const COLORS_RARES=['Pivoine','Indigo'];
-function colorsPourQuantite(q){return q===5?COLORS:COLORS.filter(c=>!COLORS_RARES.includes(c.name));}
-const state={qty:1,price:35,colors:['Lierre'],bibeoQty:1,bibeoPrice:45,bibeoColors:['Pivoine'],cart:[]};
-const composer=document.querySelector('.composer');
-const colorPickers=composer?composer.querySelector('.color-pickers'):null;
-const summaryName=composer?composer.querySelector('.summary-name'):null;
-const summaryPrice=composer?composer.querySelector('.summary-price'):null;
-const cart=document.querySelector('.cart');
-const cartBackdrop=document.querySelector('.cart-backdrop');
-const cartItems=document.querySelector('.cart-items');
-const cartEmpty=document.querySelector('.cart-empty');
-const cartFooter=document.querySelector('.cart-footer');
-const toast=document.querySelector('.toast');
 
-function renderColorPickers(){
-  const dispo=colorsPourQuantite(state.qty);
-  const noms=dispo.map(c=>c.name);
-  state.colors=Array.from({length:state.qty},(_,index)=>{
-    const c=state.colors[index];
-    return noms.includes(c)?c:'Lierre';
-  });
-  colorPickers.innerHTML=state.colors.map((selected,index)=>`<div class="color-picker"><span>BIBEON ${index+1}</span><div class="swatches" role="radiogroup" aria-label="Coloris du BIBEON ${index+1}">${dispo.map(color=>`<button type="button" class="swatch ${color.className}" role="radio" aria-checked="${color.name===selected}" aria-label="${color.name}" data-slot="${index}" data-color="${color.name}"></button>`).join('')}</div><output>${selected}</output></div>`).join('')
-    + (state.qty===5?'':'<p class="coloris-note">Pivoine et Indigo sont réservés au lot de cinq — stock presque épuisé.</p>');
-  updateSummary();
-}
-function updateSummary(){const labels={1:'Un BIBEON',2:'Duo BIBEON',3:'Trois BIBEON',5:'Cinq BIBEON'};summaryName.textContent=`${labels[state.qty]} · ${state.colors.join(' + ')}`;summaryPrice.textContent=`${state.price} €`}
-
-if(document.querySelector('.pack-options'))document.querySelector('.pack-options').addEventListener('click',event=>{const button=event.target.closest('.pack-option');if(!button)return;document.querySelectorAll('.pack-option').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-checked',String(item===button))});state.qty=Number(button.dataset.qty);state.price=Number(button.dataset.price);renderColorPickers()});
-if(colorPickers)colorPickers.addEventListener('click',event=>{const button=event.target.closest('.swatch');if(!button)return;state.colors[Number(button.dataset.slot)]=button.dataset.color;renderColorPickers()});
-const bibeoColorPickers=document.querySelector('.bibeo-color-pickers');
-function renderBibeo(){while(state.bibeoColors.length<state.bibeoQty)state.bibeoColors.push(state.bibeoColors[state.bibeoColors.length-1]||'Pivoine');state.bibeoColors=state.bibeoColors.slice(0,state.bibeoQty);bibeoColorPickers.innerHTML=state.bibeoColors.map((selected,index)=>`<div class="color-picker"><span>BIBEO ${index+1}</span><div class="swatches" role="radiogroup" aria-label="Coloris du BIBEO ${index+1}">${['Pivoine','Lierre'].map(color=>`<button type="button" class="swatch ${color.toLowerCase()}" role="radio" aria-checked="${color===selected}" aria-label="${color}" data-bibeo-slot="${index}" data-bibeo-color="${color}"></button>`).join('')}</div><output>${selected}</output></div>`).join('');document.querySelector('.bibeo-summary-name').textContent=`${state.bibeoQty===1?'Un BIBEO':'Duo BIBEO'} · ${state.bibeoColors.join(' + ')}`;document.querySelector('.bibeo-summary-price').textContent=`${state.bibeoPrice} €`}
-if(document.querySelector('.bibeo-packs'))document.querySelector('.bibeo-packs').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;document.querySelectorAll('.bibeo-packs button').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-checked',String(item===button))});state.bibeoQty=Number(button.dataset.bibeoQty);state.bibeoPrice=Number(button.dataset.price);renderBibeo()});
-if(bibeoColorPickers)bibeoColorPickers.addEventListener('click',event=>{const button=event.target.closest('[data-bibeo-color]');if(!button)return;state.bibeoColors[Number(button.dataset.bibeoSlot)]=button.dataset.bibeoColor;renderBibeo()});
-
-function addItem(item){state.cart.push({...item,id:`${Date.now()}-${Math.random()}`});renderCart();showToast(`${item.name} ajouté au panier`);openCart()}
-if(composer)composer.querySelector('.add-to-cart').addEventListener('click',()=>{const labels={1:'Un BIBEON',2:'Duo BIBEON',3:'Trois BIBEON',5:'Cinq BIBEON'};addItem({name:labels[state.qty],detail:state.colors.join(' + '),price:state.price,image:'images/gamme.jpg'})});
-if(document.querySelector('.add-bibeo'))document.querySelector('.add-bibeo').addEventListener('click',()=>addItem({name:state.bibeoQty===1?'Un BIBEO':'Duo BIBEO',detail:state.bibeoColors.join(' + '),price:state.bibeoPrice,image:'images/duo.jpg'}));
-if(bibeoColorPickers)renderBibeo();
-
-function renderCart(){cartItems.innerHTML=state.cart.map(item=>`<article class="cart-item" data-id="${item.id}"><img src="${item.image}" alt=""><div><h3>${item.name}</h3><p>${item.detail}</p><button type="button" data-remove="${item.id}">Retirer</button></div><strong>${item.price} €</strong></article>`).join('');const total=state.cart.reduce((sum,item)=>sum+item.price,0);document.querySelector('.cart-total').textContent=`${total} €`;const count=document.querySelector('.cart-count');count.textContent=state.cart.length;count.setAttribute('aria-label',`${state.cart.length} article${state.cart.length>1?'s':''}`);cartEmpty.hidden=state.cart.length>0;cartFooter.hidden=state.cart.length===0}
-cartItems.addEventListener('click',event=>{const button=event.target.closest('[data-remove]');if(!button)return;state.cart=state.cart.filter(item=>item.id!==button.dataset.remove);renderCart()});
-
-function openCart(){cart.classList.add('open');cart.setAttribute('aria-hidden','false');cartBackdrop.hidden=false;document.body.classList.add('cart-open');document.querySelector('.cart-button').setAttribute('aria-expanded','true');document.querySelector('.cart-close').focus()}
-function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');cartBackdrop.hidden=true;document.body.classList.remove('cart-open');document.querySelector('.cart-button').setAttribute('aria-expanded','false')}
-document.querySelector('.cart-button').addEventListener('click',openCart);document.querySelector('.cart-close').addEventListener('click',closeCart);cartBackdrop.addEventListener('click',closeCart);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCart()});document.querySelector('.cart-empty a').addEventListener('click',closeCart);
-document.querySelector('.checkout').addEventListener('click',()=>showToast('Le paiement PayPal sera connecté avant la mise en vente.'));
-
-const menuButton=document.querySelector('.menu-button');const menu=document.querySelector('.site-menu');if(menuButton&&menu)menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open))});
-function showToast(message){toast.textContent=message;toast.classList.add('show');window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>toast.classList.remove('show'),2400)}
-if(composer)renderColorPickers();renderCart();
-
-</script>
 <script>
 (function(){
  var e=document.getElementById('bb-entete'),o=document.getElementById('bb-ouvrir'),
@@ -894,65 +829,8 @@ if(composer)renderColorPickers();renderCart();
  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ouvert) fermer(); });
 })();
 </script>
-<script src="https://embed.sendcloud.sc/spp/1.0.0/api.min.js"></script>
-<script>
-(function(){
-  var CLE = 'VOTRE_CLE_PUBLIQUE_SENDCLOUD';
-  var CARTE_SECOURS = 'https://www.mondialrelay.fr/trouver-le-point-relais-le-plus-proche-de-chez-moi/';
-  var ouvrir = document.getElementById('relais-ouvrir');
-  if (!ouvrir) return;
-  var boite = document.getElementById('relais-choix');
-  var adresse = document.getElementById('relais-adresse');
-  var copier = document.getElementById('relais-copier');
 
-  function libelle(p){
-    var voie = [p.street, p.house_number].filter(Boolean).join(' ');
-    var ville = [p.postal_code, p.city].filter(Boolean).join(' ');
-    return [p.name, voie, ville].filter(Boolean).join(' \u00b7 ');
-  }
-  ouvrir.addEventListener('click', function(){
-    if (!window.sendcloud || !sendcloud.servicePoints || CLE.indexOf('VOTRE_CLE') === 0) {
-      window.open(CARTE_SECOURS, '_blank', 'noopener'); return;
-    }
-    sendcloud.servicePoints.open(
-      { apiKey: CLE, country: 'fr', language: 'fr-fr' },
-      function(point){
-        var texte = libelle(point);
-        if (!texte) { window.open(CARTE_SECOURS, '_blank', 'noopener'); return; }
-        adresse.textContent = texte; boite.hidden = false; copier.textContent = 'Copier';
-      },
-      function(){ window.open(CARTE_SECOURS, '_blank', 'noopener'); }
-    );
-  });
-  copier.addEventListener('click', function(){
-    var texte = adresse.textContent; if (!texte) return;
-    var fini = function(){ copier.textContent = 'Copi\u00e9';
-      setTimeout(function(){ copier.textContent = 'Copier'; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texte).then(fini, function(){});
-    } else {
-      var z = document.createElement('textarea'); z.value = texte;
-      document.body.appendChild(z); z.select();
-      try { document.execCommand('copy'); fini(); } catch(e){}
-      document.body.removeChild(z);
-    }
-  });
-})();
-</script>
-<script>
-/* « Quantité » devient « Nombre de lots » : le libellé vit dans la page */
-(function(){
-  var n=0, t=setInterval(function(){
-    n++;
-    var ls=document.querySelectorAll('paypal-add-to-cart-button label.input-label');
-    for (var i=0;i<ls.length;i++){
-      if ((ls[i].textContent||'').trim()==='Quantité'){
-        ls[i].textContent='Nombre de lots'; clearInterval(t); return;
-      }
-    }
-    if (n>=24) clearInterval(t);
-  },500);
-})();
-</script>
+
+
 </body>
 </html>
