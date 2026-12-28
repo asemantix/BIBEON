@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>BIBEON — Votre panier</title>
+<style>
+:root{--ink:#17243a;--grey:#54585a;--paper:#f8f6f2;--line:#d8d0c5;--clay:#ad665a;--sage:#527264}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "DM Sans",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.notice{text-align:center;background:var(--ink);color:white;padding:9px 18px;font-size:12px;letter-spacing:.08em}
+header{height:83px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);gap:20px}
+header img{width:205px;max-width:45vw;display:block}header a{text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+main{max-width:1200px;margin:0 auto;padding:52px 25px 80px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.13;margin:0}
+h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.02em}h2{font-size:30px;margin-bottom:22px}h3{font-size:20px}
+.intro{color:var(--grey);margin:10px 0 34px}
+.grid{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(310px,1fr);gap:40px;align-items:start}
+.section{background:white;border:1px solid var(--line);padding:30px;margin-bottom:21px}
+.list{border-top:1px solid var(--line)}.line{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:15px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.pack-mark{height:68px;background:#f1ece4;display:grid;place-items:center;font:26px "Playfair Display",Georgia,serif;color:#626568}
+.pack-mark span{font-size:9px;display:block;letter-spacing:.09em;text-transform:uppercase}
+.meta{color:var(--grey);font-size:13px;margin:3px 0 7px}.swatch{display:inline-block;width:10px;height:10px;border:1px solid #0002;border-radius:50%;margin-right:4px;vertical-align:1px}
+.quantity{display:flex;align-items:center;font-size:14px;gap:8px}.quantity button{background:white;border:1px solid var(--line);min-width:31px;height:31px}
+.line-total{text-align:right;font-size:16px;white-space:nowrap}.remove{display:block;color:var(--grey);font-size:12px;background:none;border:0;text-decoration:underline;padding:4px 0;margin-top:8px}
+.add{margin-top:20px}summary{cursor:pointer;font-size:14px;color:var(--clay);font-weight:700}
+.add-form{display:grid;gap:11px;margin-top:17px}
+input,select{border:1px solid #bdb5aa;background:white;border-radius:0;padding:11px 12px;width:100%;min-height:44px}
+label.field{display:grid;gap:6px;color:var(--ink);font-size:13px}
+#color-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.primary{border:0;background:var(--ink);color:white;padding:15px 20px;font-size:14px;letter-spacing:.04em}
+.primary:hover{background:#293c55}.primary:disabled{opacity:.55;cursor:not-allowed}
+.choice{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:12px;padding:17px 15px;margin-top:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.choice.selected{border-color:var(--ink);background:#f8f7f4;box-shadow:inset 0 0 0 1px var(--ink)}
+.choice input{width:17px;height:17px;min-height:0;accent-color:var(--ink);margin:0}
+.choice span small{display:block;color:var(--grey);font-size:12px;margin:2px 0 0}
+.delivery-fields{margin-top:20px;display:grid;gap:12px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+.map-placeholder{border:1px dashed #c9c1b6;background:#f7f5f0;padding:20px;color:var(--grey);font-size:13px}
+.map-placeholder b{color:var(--ink);font-size:14px;display:block;margin-bottom:7px}.subtle{font-size:12px;color:var(--grey);margin:7px 0 0;line-height:1.5}
+.summary{background:#eee9e1;border:1px solid #ded5c7;padding:29px;position:sticky;top:24px}
+.summary h2{margin-bottom:20px}.money{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:15px 0;font-size:15px}.money b{font-weight:400}
+.total{border-top:1px solid #c9bfb1;padding-top:18px;margin-top:20px;font:26px "Playfair Display",Georgia,serif}.summary .primary{display:block;width:100%;margin-top:24px}
+.shipping-note{background:#e5e9e1;color:#3c584d;padding:12px 14px;font-size:13px;margin-top:14px}.summary .subtle{text-align:center}
+.foot{padding:18px 0;color:var(--grey);font-size:12px;text-align:center}.result{margin:18px 0 0;padding:14px;background:#e4e9e0;font-size:14px}.result[hidden], [hidden]{display:none!important}.warning{color:#98554a}
+@media (max-width:850px){.grid{grid-template-columns:1fr;gap:0}.summary{position:static}.section{padding:23px}main{padding-top:32px}}
+@media(max-width:440px){header{height:65px;padding:0 16px}header a{font-size:10px}.section,.summary{padding:19px}main{padding:28px 14px 44px}.line{grid-template-columns:50px minmax(0,1fr) auto;gap:9px}.line-total{font-size:14px}.pack-mark{height:60px}.choice{gap:9px;padding:14px 10px}.field-grid{grid-template-columns:1fr}}
+.field input[readonly]{background:#f8f6f2;color:#595d5e}.compact{margin:0}.section h3{margin:18px 0 8px}fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.78}.inline-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;margin:12px 0}.inline-check input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--ink)}.frame-wrap iframe{display:block;width:100%;height:520px;max-width:100%;border:1px solid var(--line);background:#fff;margin-top:12px}#selected{white-space:pre-line;overflow-wrap:anywhere;padding:12px;background:#e5e9e1;color:#3c584d}.status{white-space:pre-line;overflow-wrap:anywhere;margin-top:14px}.result{white-space:pre-line}.button-secondary{width:100%;border:1px solid var(--grey);background:white;padding:13px 15px;margin-top:10px}.test-code{margin:18px 0 0}.summary .subtle{text-align:left}.notice{font-size:13px;background:#525b57}button.link{border:0;background:none;text-decoration:underline;font-size:13px;padding:0;color:var(--grey)}.paid{border:1px solid #819587;background:#edf1eb}.section .intro{margin:0 0 18px;font-size:14px}.price{white-space:nowrap}.line{grid-template-columns:65px minmax(0,1fr) auto}@media(max-width:440px){.line{grid-template-columns:50px minmax(0,1fr) auto}.frame-wrap iframe{height:700px}}
+#empty a{color:var(--ink)} .pack-mark{align-content:center;gap:3px}.notice{letter-spacing:0} .summary .primary{cursor:not-allowed}.terms-links{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:14px}.cart-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.cart-links a{font-size:13px}.estimate{font-size:12px;color:var(--grey)}.line-total button{margin-left:auto}.link-test{display:inline-block;margin-top:12px;font-size:12px}.foot a{margin:0 6px}
+</style></head>
+<body><div class="notice">Préparation de l’ouverture · Aucun paiement possible</div>
+<header><a href="index.html" aria-label="BIBEON, accueil"><img alt="BIBEON" src="assets/logo-bibeon.svg"></a><a href="boutique.html">Revenir à la boutique</a></header>
+<main><h1>Votre panier.</h1><p class="intro"><span id="count" aria-live="polite">0 offre</span></p>
+<div class="grid"><div>
+<section class="section"><h2>Votre sélection</h2><div class="list" id="lines"></div>
+<details class="add" id="add-details"><summary>Ajouter une offre</summary><div class="add-form"><label class="field">Offre<select id="sku"></select></label><div id="color-selects"></div><button id="add" class="primary" type="button">Ajouter au panier</button><p class="subtle" id="add-help" role="status"></p></div></details></section>
+<section class="section"><h2>Livraison</h2>
+<label class="choice selected"><input type="radio" name="delivery" value="relay" id="relay" checked><span><b>Point Relais ou Locker</b><small>Mondial Relay · France métropolitaine</small></span><b>Offerte</b></label>
+<label class="choice"><input type="radio" name="delivery" value="home" id="home"><span><b>À domicile</b><small>Pour toute la commande</small></span><b>3,50 €</b></label>
+<p class="subtle" id="delivery-explain">Le choix précis du relais sera proposé lorsque les commandes seront ouvertes.</p>
+</section>
+<section class="section"><h2>Parrainage</h2><p>Lors de votre première commande parrainée, si les conditions sont remplies, BIBEON rembourse 5 € à la personne parrainée et verse 5 € à sa marraine ou à son parrain après expédition.</p><p class="subtle"><a href="cgv.html#parrainage">Conditions du parrainage</a></p></section>
+</div><aside class="summary" aria-label="Récapitulatif"><h2>Votre récapitulatif</h2><div class="money"><span>Articles</span><b id="subtotal">—</b></div><div class="money"><span>Livraison</span><b id="shipping">—</b></div><div class="money total"><span>Total TTC</span><b id="total" aria-live="polite">—</b></div><div class="shipping-note" id="shipping-note">Choisissez une livraison.</div>
+<p class="estimate">Montant indicatif ; le prix sera vérifié au moment de la commande.</p>
+<button type="button" class="primary" id="pay" disabled>Commande avec obligation de paiement</button>
+<p class="subtle">Les ventes ne sont pas encore ouvertes. Aucune coordonnée personnelle n’est demandée.</p>
+<div class="terms-links"><a href="cgv.html">CGV (projet)</a><a href="confidentialite.html">Confidentialité</a><a href="livraison-et-retours.html">Livraison et retours</a></div>
+<a class="link-test" href="panier-recette.html">Accéder à la recette fictive (test)</a>
+</aside></div><div class="foot"><a href="mentions-legales.html">Mentions légales</a> · <a href="contact.html">Contact</a></div></main>
+<script src="cart-core.js"></script><script src="panier-ouverture.js"></script></body></html>
