@@ -26,3 +26,11 @@ Test de recette : ajouter 1 BIBEON Ambre et un lot de 3 BIBEON Lierre / Ambre / 
 - Le panier `panier-recette.html` et le Worker 1.5 restent disponibles pour la recette fictive. L'accès est séparé et clairement signalé. La page de préparation n'est pas à publier telle quelle comme parcours marchand.
 - Tests locaux : test-bridge.cjs et test-ouverture-dom.cjs réussis (97 € relais / 100,50 € domicile, modifications, persistance, paiement verrouillé). Le binaire Chromium étant absent, le test navigateur n'a pas pu être exécuté ; vérifier la présentation réelle et le mobile lors de la recette finale.
 - Prochaine étape : raccorder au panier natif les coordonnées de livraison/facturation, la vérification serveur du relais, la validation des CGV et les routes de paiement réelles isolées des tests ; retirer le lien vers la recette du site public et ne jamais activer le paiement sur simple paramètre navigateur.
+
+
+## Préparation 1.6.1 — panier commercial et rétractation
+
+- Le formulaire commercial est raccordé aux six offres ; le serveur contrôle le prix, les CGV, les adresses, la confirmation PayPal et la disponibilité du relais. Le site et l’API gardent les paiements fermés tant que les paramètres de préparation manquent. La livraison à domicile (3,50 €) est indépendante de la clé Mondial Relay. Lorsque le relais n’est pas disponible, il apparaît temporairement indisponible dans le panier, sans masquer le mode domicile.
+- Nouveau formulaire de rétractation en deux étapes avec déclaration horodatée, accusé de réception et notification vendeur. Le traitement ne déclenche aucun remboursement automatique. Le formulaire doit rester accessible aussi après une fermeture des ventes, et les envois incertains doivent être contrôlés. Les CGV / retours comportent le lien et le pied de page est complété.
+- La confidentialité est mise à jour en brouillon technique : vérifier les durées, les transferts et les paramètres de conservation avant mise en production. Ne jamais présenter l'adhésion CM2C comme active sans confirmation.
+- Les tests locaux utilisent exclusivement des prestataires simulés. Pas de paiement ou d'e-mail réel exécuté. Aucune fusion dans main.
