@@ -1,0 +1,12 @@
+.bb-test-notice{margin:0;padding:13px 20px;text-align:center;background:#f8efd9;color:#574b32;font:500 .84rem/1.5 "DM Sans",Arial,sans-serif}
+.bb-order-form{display:grid;gap:14px;max-width:560px;margin-top:24px;color:var(--navy,#424849);font:400 .92rem/1.5 "DM Sans",Arial,sans-serif}
+.bb-order-form p{margin:0}
+.bb-order-form label{display:grid;gap:6px;font-weight:600}
+.bb-order-form select{min-height:44px;width:100%;border:1px solid var(--line,#c9c4bc);background:var(--paper,#fff);padding:10px 14px;color:inherit;font:inherit;border-radius:2px}
+.bb-order-form button[type=submit]{padding:16px 20px;background:var(--navy,#42504a);color:white;border:1px solid var(--navy,#42504a);font:600 .75rem/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.bb-order-form button:disabled{opacity:.5;cursor:default}
+.bb-order-form button:focus-visible,.bb-order-form select:focus-visible,.bb-entete [data-bibeon-cart-link]:focus-visible{outline:2px solid #6d8070;outline-offset:3px}
+.bb-order-form [role=status]:empty{display:none}
+.bb-order-total{font-weight:600}
+.bb-order-delivery{font-size:.84rem;color:var(--muted,#626866)}
+.bb-entete a[data-bibeon-cart-link]{text-decoration:none}

@@ -1220,8 +1220,7 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
 .bb-pied .bb-copy span{display:inline!important;padding:0!important}
 </style>
 
-<!-- PayPal · partie 1 : le panier, une seule fois par page -->
-<script src="https://www.paypalobjects.com/ncp/cart/cart.js" data-merchant-id="FSYQHD6LCGE42"></script>
+
 <style>
 /* ── pied de page : les réseaux sociaux ── */
 .bb-pied .bb-reseaux{display:flex;flex-wrap:wrap;gap:6px 16px;margin:22px 0 0}
@@ -1236,7 +1235,10 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
 #declarer summary{color:#755328}#declarer p{font-size:14px;margin:16px 0;line-height:1.55}
 #declarer label{display:block;margin:14px 0}#declarer input{box-sizing:border-box;display:block;width:100%;margin-top:5px;border:1px solid #bcb3a9;background:white;border-radius:7px;padding:12px;font-size:16px}
 #declarer a{text-decoration:underline}#declarer button{background:#715028;color:white;width:100%}#declarer button:disabled{opacity:.64}#declarer [role=status]{font-weight:bold}
-</style></head>
+</style><link rel="stylesheet" href="panier-recette.css">
+<script src="cart-core.js" defer></script>
+<script src="site-bridge.js" defer></script>
+</head>
 <body>
 <header class="bb-entete bb-opaque" id="bb-entete" data-hero="non">
   <button class="bb-btn" id="bb-ouvrir" type="button" aria-controls="bb-menu" aria-expanded="false" aria-label="Ouvrir le menu">
@@ -1244,10 +1246,7 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
   <a class="bb-logo bb-logo-img" href="/" aria-label="BIBEON, accueil"><img class="bb-logo-sombre" src="assets/logo-bibeon.svg" alt="BIBEON" width="338" height="108"><img class="bb-logo-clair" src="assets/logo-bibeon-blanc.svg" alt="" aria-hidden="true" width="338" height="108"></a>
   <div class="bb-actions">
 <a class="bb-parrainage" href="boutique.html#parrainage">Parrainage 5 €</a>
-<button class="cart-button bb-panier-txt" type="button" aria-controls="cart" aria-expanded="false">Panier <span class="cart-count" aria-label="0 article">0</span></button>
-<!-- PayPal · partie 2 : afficher le panier -->
-<paypal-cart-button data-id="pp-view-cart"></paypal-cart-button>
-<script>cartPaypal.Cart({ id: "pp-view-cart" })</script>
+<a class="bb-panier-txt" href="panier.html" data-bibeon-cart-link>Panier <span class="cart-count" data-bibeon-cart-count>0</span></a>
 </div>
 </header>
 <div class="bb-voile" id="bb-voile" hidden></div>
@@ -1255,7 +1254,7 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
 <div class="bb-cale"></div>
 
   
-  <main>
+  <main><div class="bb-test-notice" role="note">VERSION DE TEST — Aucun paiement réel. Ne renseignez pas de données personnelles.</div>
     <section class="product" id="bibeon">
       <div class="product-media"><video autoplay muted loop playsinline preload="none" poster="assets/cinq-coloris-etagere.jpg" aria-label="Les cinq coloris BIBEON alignés sur une étagère"><source src="assets/cinq-coloris-etagere.mp4" type="video/mp4"></video><p class="media-note"><span>01</span> Cinq coloris · un même BIBEON</p></div>
       <div class="product-panel">
@@ -1278,20 +1277,7 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
           <li><b>300 ml</b><span>gradués</span></li><li><b>9,5 cm</b><span>replié</span></li><li><b>35 g</b><span>tout compris</span></li>
         </ul>
         <a class="boutique-cta" href="#coloris">Découvrir les offres <span aria-hidden="true">↓</span></a>
-        <section class="composer" id="composer" aria-labelledby="composer-title" data-product="BIBEON">
-          <p class="step-label">Composer votre commande</p><h2 id="composer-title">Combien de BIBEON&nbsp;?</h2>
-          <div class="pack-options" role="radiogroup" aria-label="Choisir une offre">
-            <button class="pack-option active" type="button" role="radio" aria-checked="true" data-qty="1" data-price="28"><img src="assets/bibeon-biberon-pliable-menthe.webp" alt="Un biberon nomade BIBEON replié" loading="lazy"><span>1</span><b><s class="prix-avant">35 €</s> 28 €</b><small>28 € l’unité</small></button>
-            <button class="pack-option" type="button" role="radio" aria-checked="false" data-qty="2" data-price="49"><img src="assets/bibeon-biberon-pliable-duo-menthe-abricot.webp" alt="Deux biberons nomades BIBEON repliés" loading="lazy"><span>2</span><b><s class="prix-avant">62 €</s> 49 €</b><small>24,50 € l’unité</small></button>
-            <button class="pack-option" type="button" role="radio" aria-checked="false" data-qty="3" data-price="69"><img src="assets/bibeon-biberon-pliable-trio.webp" alt="Trois biberons nomades BIBEON repliés" loading="lazy"><span>3</span><b><s class="prix-avant">87 €</s> 69 €</b><small>23 € l’unité</small></button>
-            <button class="pack-option" type="button" role="radio" aria-checked="false" data-qty="5" data-price="99"><img src="assets/bibeon-biberon-pliable-5-coloris.webp" alt="Les cinq biberons nomades BIBEON repliés" loading="lazy"><span>5</span><b><s class="prix-avant">125 €</s> 99 €</b><small>19,80 € l’unité</small></button>
-          </div>
-          <div class="color-pickers" aria-live="polite"></div>
-          <div class="selection-summary"><div><span>Votre sélection</span><strong class="summary-name">Un BIBEON · Lierre</strong></div><div><span>Total</span><strong class="summary-price">28 €</strong></div></div>
-          <button class="add-to-cart" type="button">Ajouter au panier <span>→</span></button>
-          <p class="livraison-date" id="livraison-date"></p>
-        <p class="buy-note">Paiement sécurisé au moment de finaliser la commande</p>
-        </section>
+        
     </section>
 
     <section class="lots" id="coloris" aria-labelledby="lots-titre">
@@ -1325,11 +1311,7 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
 <p class="prix-mention">Prix de lancement, jusqu’au 31 janvier</p>
         <div class="bibeo-media"><img src="assets/bibeon-banniere-sortie-bureau.webp" width="1080" height="1440" loading="lazy" alt="Une femme en trench, sac matelassé à l’épaule, un BIBEO Lierre à la main dans une rue de Paris"></div>
         <div class="bibeo-achat"><div class="bibeo-offre"><a class="lien-offre" href="bibeo-1.html">1 BIBEO · <s class="prix-avant">45 €</s> 36 € <i>→</i></a><em>Pivoine ou Lierre. Point relais offert.</em></div><div class="bibeo-offre"><a class="lien-offre" href="bibeo-duo.html">Duo BIBEO · <s class="prix-avant">79 €</s> 63 € <i>→</i></a><em>31,50 € l’unité. Point relais offert.</em></div></div>
-        <p class="step-label">Choisir l’offre</p>
-        <div class="bibeo-packs" role="radiogroup" aria-label="Choisir une offre BIBEO"><button type="button" class="active" data-bibeo-qty="1" data-price="36" aria-checked="true" role="radio"><span>1 BIBEO</span><b><s class="prix-avant">45 €</s> 36 €</b></button><button type="button" data-bibeo-qty="2" data-price="63" aria-checked="false" role="radio"><span>Duo BIBEO</span><b><s class="prix-avant">79 €</s> 63 €</b></button></div>
-        <div class="bibeo-color-pickers" aria-live="polite"></div>
-        <div class="selection-summary bibeo-summary"><div><span>Votre sélection</span><strong class="bibeo-summary-name">Un BIBEO · Pivoine</strong></div><div><span>Total</span><strong class="bibeo-summary-price">36 €</strong></div></div>
-        <button class="add-bibeo" type="button">Ajouter BIBEO au panier <span>→</span></button>
+        
       </div>
     </section>
     <section class="care" id="entretien" aria-labelledby="care-titre">
@@ -1371,44 +1353,11 @@ footer.bb-pied .bb-signature{width:auto;max-width:none}
   <p class="eyebrow">Le parrainage</p>
   <h2 id="parr-titre">5 € pour vous,<br><em>5 € pour la personne que vous parrainez.</em></h2>
   <ul class="ship-points">
-    <li><b>Première commande</b><span>Indiquez les nom et prénom de votre marraine ou parrain dans « Parrainé par ». Si le champ n’apparaît pas, envoyez-nous son nom et votre référence de commande à <a href="mailto:contact@bibeon.fr?subject=Parrainage%20BIBEON">contact@bibeon.fr</a> dès votre achat.</span></li>
+    <li><b>Première commande</b><span>Indiquez les nom et prénom de votre marraine ou parrain dans le panier, à l’étape de finalisation. Si le champ n’apparaît pas, envoyez-nous son nom et votre référence de commande à <a href="mailto:contact@bibeon.fr?subject=Parrainage%20BIBEON">contact@bibeon.fr</a> dès votre achat.</span></li>
     <li><b>5 € chacun</b><span>Vous payez le prix affiché. Dès l’expédition, nous vous remboursons 5 € et versons 5 € à votre marraine ou parrain.</span></li>
     <li><b>Même pendant le lancement</b><span>Vous pouvez parrainer autant de personnes que vous le souhaitez. Jusqu’au 31 janvier 2027 inclus, seul le parrainage se cumule avec les prix de lancement. <a href="cgv.html#parrainage">Voir les conditions</a></span></li>
   </ul>
-<details id="declarer">
- <summary>Déclarer un parrainage après mon achat</summary>
- <p>Pour une première commande, si vous n’avez pas indiqué votre parrain dans PayPal ou si vous souhaitez préciser son adresse e-mail, remplissez ce formulaire une seule fois.</p>
- <form id="declaration">
- <input type="hidden" name="subject" value="BIBEON • Nouveau parrainage à vérifier">
- <label>Référence de commande ou de paiement PayPal<input name="commande" required maxlength="70" pattern=".*\S.*"></label>
- <label>Votre prénom et votre nom<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
- <label>Votre e-mail de commande<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
- <label>Prénom et nom de votre marraine ou parrain<input name="parrain" autocomplete="off" required maxlength="90" pattern=".*\S.*"></label>
- <label>Son e-mail (facultatif, avec son accord)<input name="email_parrain" autocomplete="off" type="email" maxlength="150"></label>
- <p>Merci de prévenir cette personne. BIBEON utilise ces informations pour vérifier le parrainage et gérer les versements. Envoi via Formspree. <a href="confidentialite.html">Confidentialité</a></p>
- <button type="submit">Envoyer ma demande</button>
- <p role="status" aria-live="polite"></p>
- </form>
- <p>En cas de difficulté, écrivez à <a href="mailto:contact@bibeon.fr?subject=Parrainage%20BIBEON">contact@bibeon.fr</a> avec votre référence et le nom de votre parrain.</p>
-</details>
-<script>
-(()=>{
-const f=document.querySelector('#declaration'), s=f.querySelector('[role=status]'), btn=f.querySelector('button');
-f.onsubmit=async e=>{
- e.preventDefault();
- if(btn.disabled)return;
- const d=new FormData(f);
- if(d.get('email').toLowerCase()===d.get('email_parrain').toLowerCase()){s.textContent='Vérifiez les deux adresses e-mail, elles sont identiques.';return}
- d.set('message','Parrainage à vérifier avant versement. Commande '+d.get('commande')+' — '+d.get('name')+' — parrainage de '+d.get('parrain')+'. Vérifier le paiement, la première commande et les doublons. À l’expédition si éligible, 5 € à rembourser et 5 € à verser.');
- btn.disabled=true;s.textContent='Envoi en cours…';
- try{
- const r=await fetch('https://formspree.io/f/mvkgogra',{method:'POST',headers:{Accept:'application/json'},body:d,signal:AbortSignal.timeout(20000)});
- if(!r.ok)throw Error();
- f.reset();s.textContent='Merci, votre demande a été transmise pour vérification. Si elle est validée, les versements seront effectués à l’expédition.';
- }catch{btn.disabled=false;s.textContent='Envoi non confirmé. Contactez-nous par e-mail avec votre référence.'}
-};
-})();
-</script>
+<p>Le formulaire de déclaration après achat est désactivé dans cette recette. Le parrainage est testé dans le panier fictif.</p>
 </section>
 <section class="shipping" aria-labelledby="ship-titre">
       <p class="eyebrow">La livraison</p>
@@ -1423,13 +1372,7 @@ f.onsubmit=async e=>{
     </section>
     <section class="closing"><p class="eyebrow">BIBEON</p><h2>Comprendre.<br><em>Choisir.</em><br>Partir léger.</h2><a href="#coloris">Choisir mon BIBEON <span>↑</span></a></section>
   </main>
-  <div class="cart-backdrop" hidden></div>
-  <aside class="cart" id="cart" aria-labelledby="cart-title" aria-hidden="true">
-    <header><div><p class="eyebrow">Votre sélection</p><h2 id="cart-title">Le panier</h2></div><button class="cart-close" type="button" aria-label="Fermer le panier">×</button></header>
-    <div class="cart-items"></div><div class="cart-empty"><p>Votre panier est encore vide.</p><a href="#composer">Choisir mon BIBEON</a></div>
-    <div class="cart-footer" hidden><div><span>Total</span><strong class="cart-total">0 €</strong></div><p>Point relais offert en France métropolitaine.</p><button class="checkout" type="button">Finaliser ma commande <span>→</span></button><small>Le paiement sera activé lors de la connexion de la boutique à PayPal.</small></div>
-  </aside>
-  <div class="toast" role="status" aria-live="polite"></div>
+  
 <footer class="bb-pied">
 <div class="bb-pied-grille">
  <div>
@@ -1468,61 +1411,7 @@ f.onsubmit=async e=>{
  <span>© <span id="bb-annee"></span> BIBEON — Tous droits réservés. Modèles déposés.</span>
 </div>
 </footer>
-<script>
-const COLORS=[{name:'Lierre',className:'mint'},{name:'Ambre',className:'apricot'},{name:'Glycine',className:'lilac'},{name:'Pivoine',className:'rose'},{name:'Indigo',className:'linen'}];
-// Pivoine et Glycine : stock presque épuisé, réservés au lot de cinq
-const COLORS_RARES=['Pivoine','Indigo'];
-function colorsPourQuantite(q){return q===5?COLORS:COLORS.filter(c=>!COLORS_RARES.includes(c.name));}
-const state={qty:1,price:35,colors:['Lierre'],bibeoQty:1,bibeoPrice:45,bibeoColors:['Pivoine'],cart:[]};
-const composer=document.querySelector('.composer');
-const colorPickers=composer.querySelector('.color-pickers');
-const summaryName=composer.querySelector('.summary-name');
-const summaryPrice=composer.querySelector('.summary-price');
-const cart=document.querySelector('.cart');
-const cartBackdrop=document.querySelector('.cart-backdrop');
-const cartItems=document.querySelector('.cart-items');
-const cartEmpty=document.querySelector('.cart-empty');
-const cartFooter=document.querySelector('.cart-footer');
-const toast=document.querySelector('.toast');
 
-function renderColorPickers(){
-  const dispo=colorsPourQuantite(state.qty);
-  const noms=dispo.map(c=>c.name);
-  state.colors=Array.from({length:state.qty},(_,index)=>{
-    const c=state.colors[index];
-    return noms.includes(c)?c:'Lierre';
-  });
-  colorPickers.innerHTML=state.colors.map((selected,index)=>`<div class="color-picker"><span>BIBEON ${index+1}</span><div class="swatches" role="radiogroup" aria-label="Coloris du BIBEON ${index+1}">${dispo.map(color=>`<button type="button" class="swatch ${color.className}" role="radio" aria-checked="${color.name===selected}" aria-label="${color.name}" data-slot="${index}" data-color="${color.name}"></button>`).join('')}</div><output>${selected}</output></div>`).join('')
-    + (state.qty===5?'':'<p class="coloris-note">Pivoine et Indigo sont réservés au lot de cinq — stock presque épuisé.</p>');
-  updateSummary();
-}
-function updateSummary(){const labels={1:'Un BIBEON',2:'Duo BIBEON',3:'Trois BIBEON',5:'Cinq BIBEON'};summaryName.textContent=`${labels[state.qty]} · ${state.colors.join(' + ')}`;summaryPrice.textContent=`${state.price} €`}
-
-document.querySelector('.pack-options').addEventListener('click',event=>{const button=event.target.closest('.pack-option');if(!button)return;document.querySelectorAll('.pack-option').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-checked',String(item===button))});state.qty=Number(button.dataset.qty);state.price=Number(button.dataset.price);renderColorPickers()});
-colorPickers.addEventListener('click',event=>{const button=event.target.closest('.swatch');if(!button)return;state.colors[Number(button.dataset.slot)]=button.dataset.color;renderColorPickers()});
-const bibeoColorPickers=document.querySelector('.bibeo-color-pickers');
-function renderBibeo(){while(state.bibeoColors.length<state.bibeoQty)state.bibeoColors.push(state.bibeoColors[state.bibeoColors.length-1]||'Pivoine');state.bibeoColors=state.bibeoColors.slice(0,state.bibeoQty);bibeoColorPickers.innerHTML=state.bibeoColors.map((selected,index)=>`<div class="color-picker"><span>BIBEO ${index+1}</span><div class="swatches" role="radiogroup" aria-label="Coloris du BIBEO ${index+1}">${['Pivoine','Lierre'].map(color=>`<button type="button" class="swatch ${color.toLowerCase()}" role="radio" aria-checked="${color===selected}" aria-label="${color}" data-bibeo-slot="${index}" data-bibeo-color="${color}"></button>`).join('')}</div><output>${selected}</output></div>`).join('');document.querySelector('.bibeo-summary-name').textContent=`${state.bibeoQty===1?'Un BIBEO':'Duo BIBEO'} · ${state.bibeoColors.join(' + ')}`;document.querySelector('.bibeo-summary-price').textContent=`${state.bibeoPrice} €`}
-document.querySelector('.bibeo-packs').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;document.querySelectorAll('.bibeo-packs button').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-checked',String(item===button))});state.bibeoQty=Number(button.dataset.bibeoQty);state.bibeoPrice=Number(button.dataset.price);renderBibeo()});
-bibeoColorPickers.addEventListener('click',event=>{const button=event.target.closest('[data-bibeo-color]');if(!button)return;state.bibeoColors[Number(button.dataset.bibeoSlot)]=button.dataset.bibeoColor;renderBibeo()});
-
-function addItem(item){state.cart.push({...item,id:`${Date.now()}-${Math.random()}`});renderCart();showToast(`${item.name} ajouté au panier`);openCart()}
-composer.querySelector('.add-to-cart').addEventListener('click',()=>{const labels={1:'Un BIBEON',2:'Duo BIBEON',3:'Trois BIBEON',5:'Cinq BIBEON'};addItem({name:labels[state.qty],detail:state.colors.join(' + '),price:state.price,image:'images/gamme.jpg'})});
-document.querySelector('.add-bibeo').addEventListener('click',()=>addItem({name:state.bibeoQty===1?'Un BIBEO':'Duo BIBEO',detail:state.bibeoColors.join(' + '),price:state.bibeoPrice,image:'images/duo.jpg'}));
-renderBibeo();
-
-function renderCart(){cartItems.innerHTML=state.cart.map(item=>`<article class="cart-item" data-id="${item.id}"><img src="${item.image}" alt=""><div><h3>${item.name}</h3><p>${item.detail}</p><button type="button" data-remove="${item.id}">Retirer</button></div><strong>${item.price} €</strong></article>`).join('');const total=state.cart.reduce((sum,item)=>sum+item.price,0);document.querySelector('.cart-total').textContent=`${total} €`;const count=document.querySelector('.cart-count');count.textContent=state.cart.length;count.setAttribute('aria-label',`${state.cart.length} article${state.cart.length>1?'s':''}`);cartEmpty.hidden=state.cart.length>0;cartFooter.hidden=state.cart.length===0}
-cartItems.addEventListener('click',event=>{const button=event.target.closest('[data-remove]');if(!button)return;state.cart=state.cart.filter(item=>item.id!==button.dataset.remove);renderCart()});
-
-function openCart(){cart.classList.add('open');cart.setAttribute('aria-hidden','false');cartBackdrop.hidden=false;document.body.classList.add('cart-open');document.querySelector('.cart-button').setAttribute('aria-expanded','true');document.querySelector('.cart-close').focus()}
-function closeCart(){cart.classList.remove('open');cart.setAttribute('aria-hidden','true');cartBackdrop.hidden=true;document.body.classList.remove('cart-open');document.querySelector('.cart-button').setAttribute('aria-expanded','false')}
-document.querySelector('.cart-button').addEventListener('click',openCart);document.querySelector('.cart-close').addEventListener('click',closeCart);cartBackdrop.addEventListener('click',closeCart);document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCart()});document.querySelector('.cart-empty a').addEventListener('click',closeCart);
-document.querySelector('.checkout').addEventListener('click',()=>showToast('Le paiement PayPal sera connecté avant la mise en vente.'));
-
-const menuButton=document.querySelector('.menu-button');const menu=document.querySelector('.site-menu');if(menuButton&&menu)menuButton.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open))});
-function showToast(message){toast.textContent=message;toast.classList.add('show');window.clearTimeout(showToast.timer);showToast.timer=window.setTimeout(()=>toast.classList.remove('show'),2400)}
-renderColorPickers();renderCart();
-
-</script>
 <script>
 (function(){
  var e=document.getElementById('bb-entete'),o=document.getElementById('bb-ouvrir'),
