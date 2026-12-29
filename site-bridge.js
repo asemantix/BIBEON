@@ -39,4 +39,8 @@ document.querySelectorAll('form[data-bibeon-add]').forEach(form=>{
 window.addEventListener('storage',e=>{if(e.key===cart.KEY||e.key===null)updateCount()});
 window.addEventListener('pageshow',updateCount);
 updateCount();
+// Un accès direct à la rétractation depuis le pied de page, sur les pages du site.
+const legalLinks=[...document.querySelectorAll('a[href="livraison-et-retours.html"]')];
+const legal=legalLinks.find(a=>a.closest('footer, .bb-footer, [role=contentinfo]'))||legalLinks[legalLinks.length-1];
+if(legal&&!document.querySelector('a[href="retractation.html"]')){const a=document.createElement('a');a.href='retractation.html';a.textContent='Exercer mon droit de rétractation';legal.after(a);}
 })();
