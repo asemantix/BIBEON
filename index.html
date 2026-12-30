@@ -683,33 +683,43 @@ h1 em,.rmoins--inside h2 em,.rmoins--around h2 em,.house__copy h2 em{color:#E0B4
 .bb-pied .bb-pied-logo{display:block;justify-self:start;line-height:0;letter-spacing:0;margin-bottom:18px}
 .bb-pied .bb-copy span{display:inline!important;padding:0!important}
 
-/* Accueil mobile : le texte et le film disposent chacun de leur espace. */
-@media(max-width:720px){
-  .bb-haut,.bb-haut.bb-fige{position:sticky;top:0;background:#fbf9f6;backdrop-filter:none}
-  .bb-haut .bb-bandeau{color:#0E1C35;border-bottom-color:var(--bb-filet)}
-  .bb-haut .bb-entete,.bb-haut .bb-entete a,.bb-haut .bb-entete button{color:#0E1C35;background:transparent}
+/* Hero responsive : le film paysage reste entier, hors du texte. */
+@media(max-width:1200px){
+  .bb-haut,.bb-haut.bb-fige{position:sticky;top:0;background:var(--bibeon-ivoire);backdrop-filter:none}
+  .bb-haut .bb-bandeau{color:var(--navy);border-bottom-color:var(--bb-filet)}
+  .bb-haut .bb-entete,.bb-haut .bb-entete a,.bb-haut .bb-entete button{color:var(--navy);background:transparent}
   .bb-haut .bb-entete .bb-logo-img img.bb-logo-sombre{display:block}
   .bb-haut .bb-entete .bb-logo-img img.bb-logo-clair{display:none}
+  .hero{display:flex;flex-direction:column;min-height:0;background:var(--bibeon-ivoire);color:var(--navy)}
+  .hero .film{order:0;position:relative;inset:auto;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;background:var(--navy)}
+  .hero .shot{object-fit:contain;transform:none;filter:none;background:var(--navy)}
+  .hero .shot.is-active{transform:none}
+  .hero .film:after,.hero .film-vignette,.hero .film-grain,.hero .timeline{display:none}
+  .hero .story{order:1;min-height:0;max-width:none;padding:26px clamp(20px,5vw,52px) 30px;justify-content:flex-start;background:var(--bibeon-ivoire)}
+  .hero .hero-monogramme{display:none}
+  .hero .eyebrow{color:var(--sauge-titre);margin:0 0 12px;font-size:.61rem;line-height:1.55;letter-spacing:.11em}
+  .hero .eyebrow span{background:var(--sauge-titre);width:20px;flex-shrink:0}
+  .hero h1{font-size:clamp(2.15rem,8vw,4.1rem);line-height:1.01;letter-spacing:-.045em;text-shadow:none;text-wrap:pretty}
+  .hero h1 em{color:var(--terre-texte)}
+  .hero h1 br:last-of-type{display:none}
+  .hero .story-bottom{display:flex;flex-wrap:wrap;align-items:center;margin-top:16px;gap:14px 20px;width:100%}
+  .hero .story-bottom p{flex:1 0 100%;font-size:.91rem;line-height:1.5;margin:0}
+  .hero .shop--main,.hero .bb-film-ouvrir{border-bottom-color:currentColor;font-size:.67rem;padding-bottom:7px;letter-spacing:.07em;margin:0}
+  .hero .bb-film-ouvrir span{font-size:.62rem}
+  .hero .proofs{margin:16px 0 0;max-width:100%;font-size:.60rem;line-height:1.65;color:var(--sauge-titre);letter-spacing:.05em}
+}
+@media(min-width:800px) and (max-width:1200px) and (orientation:landscape){
+  .hero{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:center}
+  .hero .film{align-self:center}
+  .hero .story{padding:32px clamp(22px,3vw,42px)}
+  .hero h1{font-size:clamp(2.2rem,4vw,3.8rem)}
+  .hero .story-bottom{gap:12px}
+}
+@media(max-width:720px){
   .bb-haut .bb-entete{grid-template-columns:1fr auto 1fr;padding-inline:16px}
   .bb-haut .bb-actions{gap:8px;min-width:0}
   .bb-haut .bb-logo-img img{height:clamp(15px,4.2vw,21px)}
-  .bb-haut .bb-parrainage{display:none}
-  .bb-haut .bb-boutique{display:none}
-  .hero{display:flex;flex-direction:column;min-height:0;background:#fbf9f6;color:#0E1C35}
-  .hero .story{order:0;min-height:0;max-width:none;padding:30px 24px 24px;justify-content:flex-start;background:#fbf9f6}
-  .hero .hero-monogramme{display:none}
-  .hero .eyebrow{color:#52645f;margin:0 0 16px;font-size:.62rem;line-height:1.55}
-  .hero .eyebrow span{background:#52645f;flex-shrink:0}
-  .hero h1{font-size:clamp(2.85rem,11.8vw,5rem);line-height:.98;letter-spacing:-.05em;text-shadow:none}
-  .hero .story-bottom{display:flex;flex-wrap:wrap;align-items:center;margin-top:18px;gap:14px 20px;width:100%}
-  .hero .story-bottom p{flex:1 0 100%;font-size:.92rem;line-height:1.55;margin:0}
-  .hero .shop--main,.hero .bb-film-ouvrir{border-bottom-color:currentColor;font-size:.67rem;padding-bottom:7px;letter-spacing:.07em;margin:0}
-  .hero .bb-film-ouvrir span{font-size:.62rem}
-  .hero .proofs{margin:18px 0 0;max-width:100%;font-size:.62rem;line-height:1.65;color:#52645f;letter-spacing:.06em}
-  .hero .film{order:1;position:relative;inset:auto;width:100%;aspect-ratio:4/3;min-height:0;overflow:hidden;background:#0E1C35}
-  .hero .shot{object-fit:contain;transform:none;filter:none;background:#0E1C35}
-  .hero .shot.is-active{transform:none}
-  .hero .film:after,.hero .film-vignette,.hero .film-grain,.hero .timeline{display:none}
+  .bb-haut .bb-parrainage,.bb-haut .bb-boutique{display:none}
 }
 </style>
 <style>.palette__visual .linen:before,.swatches .swatch.linen{background:#243D83}.palette__visual .mint:before,.swatches .swatch.mint{background:#12866F}</style>
@@ -744,7 +754,7 @@ h1 em,.rmoins--inside h2 em,.rmoins--around h2 em,.house__copy h2 em{color:#E0B4
     <section class="story">
       <img class="hero-monogramme" src="assets/monogramme-hero.png" width="248" height="231" alt="" aria-hidden="true">
 <p class="eyebrow"><span></span> Biberon végétal et pliable · Fabriqué en France</p>
-      <h1>Le biberon<br><em>qui change</em><br>la sortie.</h1>
+      <h1>Le biberon<br><em>qui change</em><br> la sortie.</h1>
       <div class="story-bottom">
         <p>Il se replie, part pré-dosé et s’abaisse au niveau du lait.<br><strong>300 ml gradués · 9,5 cm replié.</strong></p>
         <a class="shop shop--main" href="boutique.html">Découvrir les BIBEON <span>→</span></a>
