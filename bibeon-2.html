@@ -55,7 +55,7 @@
   "price": "49.00",
   "availability": "https://schema.org/PreOrder",
   "itemCondition": "https://schema.org/NewCondition",
-  "availabilityStarts": "2027-01-10",
+  "availabilityStarts": "2027-01-25",
   "shippingDetails": [
    {
     "@type": "OfferShippingDetails",
@@ -678,7 +678,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
 <script src="site-bridge.js" defer></script>
 </head>
 <body>
-<div class="bb-bandeau">Prix de lancement –20 % jusqu’au 31 janvier · Expédition dès le 10 janvier · Point relais offert</div>
+<div class="bb-bandeau">Prix de lancement –20 % jusqu’au 31 janvier · Expédition dès le 25 janvier · Point relais offert</div>
 <header class="bb-entete bb-opaque" id="bb-entete" data-hero="non">
   <button class="bb-btn" id="bb-ouvrir" type="button" aria-controls="bb-menu" aria-expanded="false" aria-label="Ouvrir le menu">
     <span class="bb-trait" aria-hidden="true"></span><span>Menu</span></button>
@@ -712,7 +712,7 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
           <details><summary>La fin de vie <span>+</span></summary><p>Séparez les quatre pièces. Le flacon, la bague et le capuchon rejoignent le tri des emballages.</p><p><strong>La tétine en silicone va aux ordures ménagères : le silicone ne se recycle pas.</strong> Aucune filière de tri ne le reprend aujourd’hui. Une raison de plus pour qu’elle dure.</p><p>Les consignes pouvant varier selon la commune, vérifiez le guide de tri de votre collectivité.</p></details></div>
         <div class="achat">
           <p class="step-label">Votre commande</p>
-          <p class="livraison-date" id="livraison-date"><b>Pré-commande · expédition à partir du 10 janvier</b> <span>· livraison au plus tard le 20 janvier</span></p>
+          <p class="livraison-date" id="livraison-date"><b>Pré-commande · expédition à partir du 25 janvier</b> <span>· livraison au plus tard le 4 février</span></p>
           <form class="bb-order-form" data-bibeon-add="bibeon-2" action="panier.html" method="get">
           <label>Coloris 1<select name="color" required><option value="Lierre">Lierre</option><option value="Ambre">Ambre</option><option value="Glycine">Glycine</option></select></label><label>Coloris 2<select name="color" required><option value="Lierre">Lierre</option><option value="Ambre">Ambre</option><option value="Glycine">Glycine</option></select></label>
           <label>Nombre de lots<select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
@@ -739,9 +739,9 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
     </section>
     <section class="shipping" aria-labelledby="ship-titre">
       <p class="eyebrow">La livraison</p>
-      <h2 id="ship-titre">Pré-commandé aujourd’hui.<br><em>Expédié dès le 10 janvier.</em></h2>
+      <h2 id="ship-titre">Pré-commandé aujourd’hui.<br><em>Expédié dès le 25 janvier.</em></h2>
       <ul class="ship-points">
-        <li><b>Point relais</b><span>Mondial Relay offert · livré avant le 20 janvier</span></li>
+        <li><b>Point relais</b><span>Mondial Relay offert · livré au plus tard le 4 février</span></li>
         <li><b>À domicile</b><span>3,50 € · France métropolitaine</span></li>
         <li><b>Retour</b><span>Offert sous 30 jours</span></li>
       </ul>
@@ -822,9 +822,9 @@ paypal-cart-button svg{fill:#fff!important;stroke:#fff!important}
  var arrivee=new Date(depart), ouvres=0;
  while(ouvres<3){ arrivee.setDate(arrivee.getDate()+1);
   if(arrivee.getDay()!==0&&arrivee.getDay()!==6) ouvres++; }
- // pré-commande : expédition à partir du 10 janvier, livraison au plus tard le 20 janvier
- e.innerHTML='<b>Pré-commande · expédition à partir du 10 janvier</b>'
-  +' <span>· livraison au plus tard le 20 janvier</span>';
+ // pré-commande : expédition à partir du 25 janvier, livraison au plus tard le 4 février
+ e.innerHTML='<b>Pré-commande · expédition à partir du 25 janvier</b>'
+  +' <span>· livraison au plus tard le 4 février</span>';
 })();
 </script>
 <script>
