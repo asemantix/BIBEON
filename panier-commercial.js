@@ -55,7 +55,7 @@ async function reprice(){
  finally{if(current===seq)refresh();}
 }
 async function configure(){
- const deadline=$('shipping-deadline');if(deadline&&Date.now()>=Date.parse('2027-01-10T00:00:00+01:00'))deadline.textContent='Expédition selon le jour de commande ; délai d’acheminement : 3 jours ouvrés.';
+ const deadline=$('shipping-deadline');if(deadline&&Date.now()>=Date.parse('2027-01-25T00:00:00+01:00'))deadline.textContent='Expédition selon le jour de commande ; délai d’acheminement : 3 jours ouvrés.';
  if(!ORIGINS.includes(location.origin)||!sessionAvailable)return;
  try{config=await request('config');if(config.checkout==='enabled'){
   const t=await request('terms');
